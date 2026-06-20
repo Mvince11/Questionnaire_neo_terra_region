@@ -1213,7 +1213,7 @@ server <- function(input, output, session) {
         flex-direction:column;
         align-items:center;
         margin-top:30px;
-        margin-bottom:60px;
+        margin-bottom:26px;
       ',
      tags$div(
        style="position:relative; display:inline-block;",
@@ -1253,7 +1253,30 @@ server <- function(input, output, session) {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
         }
-        ")
+        "),
+    # --- BOUTON RETOUR À L'ACCUEIL ---
+    div(
+      style = "
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin-bottom:60px;
+  ",
+      actionButton(
+        "retour_accueil",
+        "Retour à l'accueil",
+        class = "btn btn-secondary",
+        style = "
+      font-size:1.2em;
+      padding:10px 25px;
+      border-radius:8px;
+      background-color:#0055A4;
+      color:white;
+      border:none;
+    "
+      )
+    )
+    
     )
   })
 
@@ -1565,9 +1588,16 @@ server <- function(input, output, session) {
     ))
   })
   
+  ##### Retour Accueil Page admin ####
   observeEvent(input$go_home, {
     updateNavbarPage(session, "tabs", selected = "Questionnaire")
   })
+  
+  ##### Retour Accueil Page ####
+  observeEvent(input$retour_accueil, {
+    updateNavbarPage(session, "tabs", selected = "Questionnaire")
+  })
+  
   
   observeEvent(input$delete_pdf, {
     req(input$selected_pdf_admin)
